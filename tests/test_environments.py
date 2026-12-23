@@ -84,12 +84,18 @@ def test_info_has_the_same_keys_for_every_record(built):
         [{"role": "assistant", "content": "Yes."}],
         [{"role": "user", "content": "q"}, {"role": "assistant", "content": "Yes."}],
         {"role": "assistant", "content": [{"type": "text", "text": "Yes."}]},
+        {"role": "assistant", "content": {"type": "text", "text": "Yes."}},
         SimpleNamespace(message=SimpleNamespace(content="Yes.")),
         [SimpleNamespace(role="assistant", content="Yes.")],
     ],
 )
 def test_response_text_handles_trainer_shapes(completion):
     assert response_text(completion) == "Yes."
+
+
+def test_response_text_of_a_single_part_without_text_is_empty():
+    image = {"type": "image_url", "image_url": "x"}
+    assert response_text({"role": "assistant", "content": image}) == ""
 
 
 def test_response_text_of_nothing_is_empty():
