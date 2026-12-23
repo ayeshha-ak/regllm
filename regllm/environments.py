@@ -128,6 +128,9 @@ def _content_text(content: Any) -> str:
         return ""
     if isinstance(content, str):
         return content
+    if isinstance(content, Mapping):
+        # A single content part. A dict is iterable too, so the loop below would join its keys.
+        return str(content.get("text") or "")
     if isinstance(content, Iterable):
         parts = []
         for part in content:
